@@ -47,8 +47,8 @@ doc.text(summaryText, 50, 166, { width: 495, align: 'justify', lineGap: 3 });
 // GitHub Link Box
 doc.rect(50, 215, 495, 34).fillAndStroke('#FFFDF9', goldColor);
 doc.font('Helvetica-Bold').fontSize(9.5).fillColor(textDark).text('Official GitHub Repository: ', 65, 226, { continued: true });
-doc.fillColor('#0066CC').text('https://github.com/that-iznitesh/ecommerce_minutes-main-updated', {
-  link: 'https://github.com/that-iznitesh/ecommerce_minutes-main-updated',
+doc.fillColor('#0066CC').text('https://github.com/anuptiwari7033/Forever', {
+  link: 'https://github.com/anuptiwari7033/Forever',
   underline: true
 });
 

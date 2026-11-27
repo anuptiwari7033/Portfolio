@@ -106,8 +106,8 @@ export const projectsData: Project[] = [
       "Modular microservices decoupling ingestion, reasoning, and presentation layers."
     ],
     performanceAchievement: "Optimized token throughput & eliminated ~35% redundant LLM calls via adaptive caching.",
-    github: "https://github.com/aryansharma-prog/cortexai",
-    liveDemo: "https://github.com/aryansharma-prog/cortexai",
+    github: "https://github.com/anuptiwari7033/Cortex_AI",
+    liveDemo: "https://github.com/anuptiwari7033/Cortex_AI",
     featured: true
   },
   {
@@ -125,8 +125,8 @@ export const projectsData: Project[] = [
       "Fully containerized service composition orchestrated with Docker."
     ],
     performanceAchievement: "Sub-second real-time tracking with Socket.IO & Redis in-memory cache layer.",
-    github: "https://github.com/that-iznitesh/ecommerce_minutes-main-updated",
-    liveDemo: "https://github.com/that-iznitesh/ecommerce_minutes-main-updated",
+    github: "https://github.com/anuptiwari7033/Forever",
+    liveDemo: "https://github.com/anuptiwari7033/Forever",
     featured: true
   },
   {
