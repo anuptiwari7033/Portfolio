@@ -55,8 +55,7 @@ export const personalData = {
   shortTitle: "Full Stack Developer",
   tagline: "Building scalable distributed web applications, real-time architectures, and modern web platforms.",
   location: "Ghaziabad, Uttar Pradesh, India",
-  email: "anuptiwari7033@gmail.com", // easily customizable
-  phone: "+91 9XXXXXXXXX", // user can update
+  email: "anuptiwari7033@gmail.com",
   github: "https://github.com/anuptiwari7033",
   codeforces: "https://codeforces.com/profile/at241707",
   leetcode: "https://leetcode.com/u/anuptiwari/",
@@ -65,11 +64,11 @@ export const personalData = {
 
   about: {
     heading: "About Me",
-    paragraph: "I'm a Computer Science engineering undergraduate at KIET focused on engineering high-performance full-stack web applications and scalable software systems. From architecting modern web platforms to engineering high-concurrency real-time systems with WebSockets, I love solving hard engineering problems and optimizing system reliability.",
+    paragraph: "I'm a Computer Science engineering undergraduate at KIET focused on building full-stack web applications with React, Node.js and MongoDB. My main project, Forever Minutes, is a quick-commerce platform with live order tracking over WebSockets across customer, store, rider and admin apps.",
     highlights: [
       "Specialized in full-stack architecture (React, Node.js, Express, MongoDB) & microservices.",
-      "Hands-on with Multi-Agent AI Orchestration, LangGraph, and LLM token optimization.",
-      "Solved 300+ Data Structures & Algorithms challenges on LeetCode using C++.",
+      "Contributor to a team-built multi-agent AI platform using LangGraph and LangChain.",
+      "Solved 300+ LeetCode problems, mostly in C++, plus SQL.",
       "Competitive programmer on Codeforces with a focus on graph theory and algorithmic optimization."
     ]
   },
@@ -93,21 +92,20 @@ export const personalData = {
 export const projectsData: Project[] = [
   {
     id: "cortex-ai",
-    name: "CortexAI",
-    subtitle: "Adaptive Multi-Agent AI Platform",
+    name: "Ajentra AI (formerly CortexAI)",
+    subtitle: "Multi-Agent AI Platform (team project)",
     category: "AI & Agents",
-    description: "An AI-powered platform utilizing specialized AI agents and adaptive orchestration to handle diverse workflows including conversational search, code synthesis, document/PDF intelligence, and vision analysis.",
+    description: "A team project with Aryan Sharma and Ashish Tiwari. I worked on the frontend and backend services. It routes each request to specialised AI agents for chat, web search, coding, PDF questions and image analysis.",
     technologies: ["LangGraph", "Node.js", "React.js", "Microservices", "JavaScript", "Tailwind CSS", "LLM APIs"],
     keyFeatures: [
       "Specialized multi-agent architecture with dynamic task decomposition and context routing.",
       "Adaptive orchestration graph built on LangGraph for stateful cyclical execution.",
-      "Intelligent prompt caching and token optimization reducing unnecessary LLM API calls by up to 35%.",
-      "Multimodal input analysis supporting real-time streaming, vision processing, and PDF parsing.",
-      "Modular microservices decoupling ingestion, reasoning, and presentation layers."
+      "Shared working memory that passes each agent only the context its task depends on.",
+      "PDF question answering and image analysis agents.",
+      "Separate gateway, auth, chat, agent and billing services."
     ],
-    performanceAchievement: "Optimized token throughput & eliminated ~35% redundant LLM calls via adaptive caching.",
+    performanceAchievement: "Complex requests are split into a dependency graph of smaller tasks, each given to the cheapest capable agent.",
     github: "https://github.com/anuptiwari7033/Cortex_AI",
-    liveDemo: "https://github.com/anuptiwari7033/Cortex_AI",
     featured: true
   },
   {
@@ -115,18 +113,17 @@ export const projectsData: Project[] = [
     name: "Forever Minutes",
     subtitle: "Real-Time Delivery & Quick-Commerce Platform",
     category: "Distributed Systems",
-    description: "High-concurrency full-stack e-commerce and hyper-local delivery platform featuring unified interfaces for customers, administrators, local store partners, and delivery riders.",
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.IO", "Leaflet", "Redis", "Docker"],
+    description: "An online store extended with a quick-commerce module. Four React apps for customers, admins, stores and riders share one Node.js backend.",
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.IO", "Leaflet", "Stripe", "Docker"],
     keyFeatures: [
-      "Quad-role role-based system separating customer discovery, merchant inventory, rider routing, and admin auditing.",
-      "Sub-second bi-directional real-time GPS telemetry and delivery lifecycle status powered by Socket.IO.",
-      "High-speed spatial store discovery and dynamic distance matrix computation using Leaflet mapping.",
-      "In-memory Redis caching for flash inventory updates and session isolation under heavy traffic.",
-      "Fully containerized service composition orchestrated with Docker."
+      "Separate apps and logins for customers, admins, stores and riders.",
+      "Live rider location and order status updates over Socket.IO.",
+      "Nearby store search and nearest-rider matching by distance, shown on Leaflet maps.",
+      "Per-store order queue that offers each order to one rider at a time and recovers waiting orders after a restart.",
+      "Docker Compose setup for the backend and MongoDB."
     ],
-    performanceAchievement: "Sub-second real-time tracking with Socket.IO & Redis in-memory cache layer.",
+    performanceAchievement: "An atomic database update makes sure one order is never offered to two riders at once.",
     github: "https://github.com/anuptiwari7033/Forever",
-    liveDemo: "https://github.com/anuptiwari7033/Forever",
     featured: true
   },
   {
@@ -134,17 +131,17 @@ export const projectsData: Project[] = [
     name: "Job Portal",
     subtitle: "Full-Stack Recruitment & Career Platform",
     category: "Full-Stack",
-    description: "End-to-end recruitment platform bridging candidate job applications and recruiter talent pipelines with modern workflows, responsive interfaces, and secure authentication.",
+    description: "A job board where students apply for jobs and recruiters manage companies, postings and applicants.",
     technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Redux Toolkit", "JavaScript", "Tailwind CSS"],
     keyFeatures: [
-      "Bifurcated recruitment workflow for posting openings, screening resumes, and tracking interview stages.",
-      "Predictable state management and instant search-filter reactivity engineered with Redux Toolkit.",
-      "Secure JWT authentication, password hashing, and role-guarded API endpoints.",
-      "Interactive applicant progress timeline from submission to offer stage."
+      "Separate student and recruiter roles, with resume upload and applicant review.",
+      "Job search and filters backed by Redux Toolkit state.",
+      "JWT login in an HttpOnly cookie, hashed passwords, and ownership checks on recruiter actions.",
+      "Application status (pending, accepted, rejected) visible to the applicant."
     ],
-    performanceAchievement: "Engineered scalable REST APIs with Redux Toolkit state synchronization across candidate pipelines.",
+    performanceAchievement: "Recruiters can only view and update applications for jobs they posted.",
     github: "https://github.com/anuptiwari7033/new_jobportal",
-    liveDemo: "https://github.com/anuptiwari7033/new_jobportal",
+    liveDemo: "https://new-jobportal.vercel.app",
     featured: true
   }
 ];
@@ -203,23 +200,23 @@ export const experienceData: Experience[] = [
 export const certificationsData: Certification[] = [
   {
     id: "aws-cert",
-    title: "AWS Certified",
+    title: "AWS Certified Cloud Practitioner",
     organization: "Amazon Web Services (AWS)",
     issueDate: "Verified Credential",
     badge: "Cloud Certified",
     type: "Cloud Computing & Infrastructure",
     iconType: "cloud",
-    description: "Validated architectural knowledge of cloud infrastructure, security compliance, high availability, core compute (EC2, Lambda), storage (S3), and identity management (IAM)."
+    description: "Foundational knowledge of AWS cloud concepts, core services, security, and billing."
   },
   {
     id: "palo-alto-cert",
-    title: "Palo Alto Networks Certified",
+    title: "Cybersecurity Foundation",
     organization: "Palo Alto Networks",
     issueDate: "Verified Credential",
     badge: "Security Certified",
     type: "Cybersecurity & Network Security",
     iconType: "security",
-    description: "Demonstrated foundation in modern cybersecurity paradigms, cloud security principles, zero-trust network architectures, threat analysis, and firewall technologies."
+    description: "Foundational cybersecurity course from the Palo Alto Networks Cybersecurity Academy."
   }
 ];
 
@@ -231,7 +228,7 @@ export const achievementsData: Achievement[] = [
     badge: "300+ Solved",
     type: "Data Structures & Algorithms",
     iconType: "terminal",
-    description: "Solved 300+ algorithmic problems using C++, covering Dynamic Programming, Graph Theory, Trees, Recursion, Two Pointers, and Greedy heuristics.",
+    description: "Solved 300+ problems, mostly in C++ with some SQL, covering Dynamic Programming, Graph Theory, Trees, Recursion, Two Pointers, and Greedy heuristics.",
     link: "https://leetcode.com/u/anuptiwari/"
   },
   {

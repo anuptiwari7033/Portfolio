@@ -124,7 +124,7 @@ export const Projects: React.FC = () => {
                           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs transition-all duration-200 border border-[#E7E3D8] dark:border-[#34332E] hover:border-[#C49A2C] dark:hover:border-[#D4AF37] text-[#171717] dark:text-[#F5F3EA] hover:bg-[#E7E3D8]/50 dark:hover:bg-[#34332E]/50"
                         >
                           <ExternalLink className="w-3.5 h-3.5 text-[#C49A2C] dark:text-[#D4AF37]" />
-                          <span>Inspect Repository</span>
+                          <span>Live Demo</span>
                         </a>
                       )}
                     </div>
