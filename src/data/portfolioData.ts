@@ -55,7 +55,7 @@ export const personalData = {
   shortTitle: "Full Stack Developer",
   tagline: "Building scalable distributed web applications, real-time architectures, and modern web platforms.",
   location: "Ghaziabad, Uttar Pradesh, India",
-  email: "anuptiwari7033@gmail.com",
+  email: "anuptiwari7022@gmail.com",
   github: "https://github.com/anuptiwari7033",
   codeforces: "https://codeforces.com/profile/at241707",
   leetcode: "https://leetcode.com/u/anuptiwari/",
