@@ -160,8 +160,8 @@ export const skillsData = {
     skills: ["Node.js", "Express.js", "RESTful APIs", "Socket.IO", "Microservices"]
   },
   ai: {
-    title: "AI & Agent Development",
-    skills: ["LangGraph", "Multi-Agent Orchestration", "LLM Integration", "Token Optimization"]
+    title: "Basic AI",
+    skills: ["Generative AI Basics", "OpenAI API"]
   },
   databases: {
     title: "Databases & Storage",

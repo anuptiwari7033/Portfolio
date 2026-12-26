@@ -118,7 +118,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                     <strong>Languages:</strong> {skillsData.languages.skills.join(', ')}
                   </div>
                   <div>
-                    <strong>AI & Agent Systems:</strong> {skillsData.ai.skills.join(', ')}
+                    <strong>Basic AI:</strong> {skillsData.ai.skills.join(', ')}
                   </div>
                   <div>
                     <strong>Full-Stack & Backend:</strong> {skillsData.backend.skills.join(', ')}, {skillsData.frontend.skills.join(', ')}
