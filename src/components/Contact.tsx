@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, MapPin, Copy, Check, Send, Sparkles, Terminal, Code2 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
-import confetti from 'canvas-confetti';
 import { personalData } from '../data/portfolioData';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
   const handleCopyEmail = () => {
@@ -21,25 +19,13 @@ export const Contact: React.FC = () => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
-    setSending(true);
-
-    // Simulate send & trigger celebratory confetti
-    setTimeout(() => {
-      setSending(false);
-      setSent(true);
-
-      confetti({
-        particleCount: 80,
-        spread: 60,
-        origin: { y: 0.7 },
-        colors: ['#D4AF37', '#C49A2C', '#CE8946', '#F5F3EA']
-      });
-
-      setTimeout(() => {
-        setSent(false);
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      }, 5000);
-    }, 1200);
+    // The site has no mail server, so open the visitor's own email app with the
+    // message filled in. They press send there.
+    const subject = formData.subject || `Portfolio message from ${formData.name}`;
+    const body = `${formData.message}\n\nFrom: ${formData.name} (${formData.email})`;
+    window.location.href = `mailto:${personalData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+    setTimeout(() => setSent(false), 6000);
   };
 
   return (
@@ -186,7 +172,7 @@ export const Contact: React.FC = () => {
                 Send a Message
               </h3>
               <p className="text-xs sm:text-sm text-[#66645F] dark:text-[#B7B4AA] mb-6">
-                Fill out the details below, and I'll get back to you promptly.
+                Fill this in and it opens in your email app, ready to send.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -200,7 +186,7 @@ export const Contact: React.FC = () => {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Aryan Sharma"
+                      placeholder="Your full name"
                       className="w-full px-4 py-2.5 rounded-xl border border-[#E7E3D8] dark:border-[#34332E] bg-[#FAFAF8] dark:bg-[#1A1916] text-[#171717] dark:text-[#F5F3EA] text-sm focus:outline-none focus:border-[#C49A2C] dark:focus:border-[#D4AF37] transition-colors"
                     />
                   </div>
@@ -250,26 +236,16 @@ export const Contact: React.FC = () => {
                 {sent && (
                   <div className="p-3 rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 text-xs font-medium text-[#10B981] flex items-center gap-2">
                     <Check className="w-4 h-4" />
-                    <span>Message received! Thank you for reaching out, Anup will respond shortly.</span>
+                    <span>Your email app should now be open with the message ready. If nothing opened, copy my email address and write to me directly.</span>
                   </div>
                 )}
 
                 <button
                   type="submit"
-                  disabled={sending}
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-200 cursor-pointer bg-[#C49A2C] hover:bg-[#CE8946] text-white dark:bg-[#D4AF37] dark:hover:bg-[#CE8946] dark:text-[#171717] shadow-sm hover:scale-[1.01] disabled:opacity-50"
                 >
-                  {sending ? (
-                    <span className="inline-flex items-center gap-2">
-                      <span className="w-4 h-4 border-2 border-white/60 dark:border-black/60 border-t-transparent rounded-full animate-spin" />
-                      <span>Transmitting...</span>
-                    </span>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Send Message</span>
-                    </>
-                  )}
+                  <Send className="w-4 h-4" />
+                  <span>Write Email</span>
                 </button>
               </form>
             </div>

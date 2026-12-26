@@ -131,7 +131,7 @@ export const Certifications: React.FC = () => {
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-mono text-[#C49A2C] dark:text-[#D4AF37] hover:underline"
                       >
-                        <span>View Verified Profile</span>
+                        <span>View Profile</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     </div>

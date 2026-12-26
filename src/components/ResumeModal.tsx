@@ -190,8 +190,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#44423E] dark:text-[#A7A499]">
                   <div>• <strong>AWS Certified Cloud Practitioner</strong> (Amazon Web Services)</div>
-                  <div>• <strong>Palo Alto Networks Certified Network Security</strong></div>
-                  <div>• <strong>300+ Solved LeetCode DSA</strong> (C++ Algorithms)</div>
+                  <div>• <strong>Cybersecurity Foundation</strong> (Palo Alto Networks)</div>
+                  <div>• <strong>300+ Solved LeetCode DSA</strong> (C++ and SQL)</div>
                   <div>• <strong>Infosys HackWithInfy</strong> — Qualified for Round 2</div>
                 </div>
               </div>
